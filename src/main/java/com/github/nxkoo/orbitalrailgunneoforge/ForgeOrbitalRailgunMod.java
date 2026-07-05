@@ -1,11 +1,16 @@
 package com.github.nxkoo.orbitalrailgunneoforge;
 
 import com.github.nxkoo.orbitalrailgunneoforge.config.OrbitalConfig;
+import com.github.nxkoo.orbitalrailgunneoforge.energy.RailgunEnergyStorage;
 import com.github.nxkoo.orbitalrailgunneoforge.item.OrbitalRailgunItem;
 import com.github.nxkoo.orbitalrailgunneoforge.network.S2C_PlayStrikeEffects;
 import com.github.nxkoo.orbitalrailgunneoforge.registry.ModSounds;
 import com.github.nxkoo.orbitalrailgunneoforge.util.OrbitalRailgunStrikeManager;
 import com.mojang.logging.LogUtils;
+import com.mojang.serialization.Codec;
+import net.minecraft.core.component.DataComponentType;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
@@ -14,9 +19,12 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import org.slf4j.Logger;
@@ -28,13 +36,21 @@ public class ForgeOrbitalRailgunMod {
 
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(MOD_ID);
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(MOD_ID);
+    private static final DeferredRegister<DataComponentType<?>> DATA = DeferredRegister.createDataComponents(Registries.DATA_COMPONENT_TYPE, MOD_ID);
 
     public static final DeferredItem<OrbitalRailgunItem> ORBITAL_RAILGUN = ITEMS.register("orbital_railgun",
             () -> new OrbitalRailgunItem(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC)));
 
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> RAILGUN_ENERGY =
+            DATA.register("energy", () -> DataComponentType.<Integer>builder()
+                    .persistent(Codec.INT)
+                    .networkSynchronized(ByteBufCodecs.INT)
+                    .build());
     public ForgeOrbitalRailgunMod( IEventBus modEventBus, ModContainer modContainer ) {
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
+        DATA.register(modEventBus);
+
         ModSounds.SOUNDS.register(modEventBus);
 
         ModCreativeTabs.TABS.register(modEventBus);
@@ -42,6 +58,7 @@ public class ForgeOrbitalRailgunMod {
         modContainer.registerConfig(ModConfig.Type.COMMON, OrbitalConfig.COMMON_SPEC);
         modContainer.registerConfig(ModConfig.Type.CLIENT, OrbitalConfig.CLIENT_SPEC);
 
+        modEventBus.addListener(this::registerCapabilities);
         modEventBus.addListener(this::addCreative);
 
         OrbitalRailgunStrikeManager.register();
@@ -51,6 +68,10 @@ public class ForgeOrbitalRailgunMod {
         if ( event.getTabKey() == CreativeModeTabs.COMBAT ) {
             event.accept(ORBITAL_RAILGUN);
         }
+    }
+
+    private void registerCapabilities(RegisterCapabilitiesEvent event) {
+        event.registerItem(Capabilities.EnergyStorage.ITEM, (stack, ctx) -> RailgunEnergyStorage.of(stack), ORBITAL_RAILGUN.get());
     }
 
     public static ResourceLocation id( String path ) {

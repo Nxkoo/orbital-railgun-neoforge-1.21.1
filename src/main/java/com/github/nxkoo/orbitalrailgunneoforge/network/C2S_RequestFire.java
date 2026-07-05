@@ -13,7 +13,11 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.item.ItemStack;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.energy.IEnergyStorage;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
+
+import java.util.Optional;
 
 public record C2S_RequestFire(BlockPos target) implements CustomPacketPayload {
 
@@ -32,6 +36,7 @@ public record C2S_RequestFire(BlockPos target) implements CustomPacketPayload {
     public static void handle(C2S_RequestFire packet, IPayloadContext context) {
         context.enqueueWork(() -> {
             if (!(context.player() instanceof ServerPlayer player)) return;
+            ServerLevel level = player.serverLevel();
 
             ItemStack stack = player.getMainHandItem();
             OrbitalRailgunItem railgun;
@@ -48,8 +53,32 @@ public record C2S_RequestFire(BlockPos target) implements CustomPacketPayload {
 
             if (player.getCooldowns().isOnCooldown(railgun)) return;
 
+            if (OrbitalConfig.BLACKLISTED_DIMENSIONS.get().contains(level.dimensionTypeRegistration().getRegisteredName())) {
+                player.displayClientMessage(net.minecraft.network.chat.Component.translatable("item.orbital_railgun.orbital_railgun.invalid_dimension"), true);
+                return;
+            }
+
+            if (!player.isCreative()) {
+                if (OrbitalConfig.USE_ENERGY.get()) {
+                    Optional<IEnergyStorage> energyStorage = Optional.ofNullable(stack.getCapability(Capabilities.EnergyStorage.ITEM));
+
+                    int totalCost = OrbitalConfig.ENERGY_COST.get();
+                    int extracted = energyStorage.get().extractEnergy(totalCost, true);
+
+                    if (energyStorage.isEmpty() || extracted < totalCost) {
+                        player.displayClientMessage(net.minecraft.network.chat.Component.translatable("item.orbital_railgun.orbital_railgun.no_energy"), true);
+                        return;
+                    } else {
+                        energyStorage.get().extractEnergy(totalCost, false);
+                    }
+                }
+
+                if (OrbitalConfig.CONSUMED_ON_USE.get()) {
+                    stack.consume(1, player);
+                }
+            }
+
             railgun.applyCooldown(player);
-            ServerLevel level = player.serverLevel();
 
             double maxRange = Math.max(0.0D, OrbitalConfig.RANGE.get());
             double dx = packet.target.getX() - player.getX();

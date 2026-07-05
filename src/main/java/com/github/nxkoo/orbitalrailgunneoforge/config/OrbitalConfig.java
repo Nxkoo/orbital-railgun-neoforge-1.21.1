@@ -3,6 +3,7 @@ package com.github.nxkoo.orbitalrailgunneoforge.config;
 import net.neoforged.neoforge.common.ModConfigSpec;
 import org.apache.commons.lang3.tuple.Pair;
 
+import java.util.Collections;
 import java.util.List;
 
 public final class OrbitalConfig {
@@ -12,8 +13,12 @@ public final class OrbitalConfig {
     public static final ModConfigSpec.DoubleValue RANGE;
     public static final ModConfigSpec.DoubleValue MAX_BREAK_HARDNESS;
     public static final ModConfigSpec.IntValue COOLDOWN;
+    public static final ModConfigSpec.BooleanValue CONSUMED_ON_USE;
+    public static final ModConfigSpec.BooleanValue USE_ENERGY;
+    public static final ModConfigSpec.IntValue ENERGY_COST;
     public static final ModConfigSpec.IntValue STRIKE_DAMAGE;
     public static final ModConfigSpec.ConfigValue<List<? extends String>> BLACKLISTED_BLOCKS;
+    public static final ModConfigSpec.ConfigValue<List<? extends String>> BLACKLISTED_DIMENSIONS;
     public static final ModConfigSpec.BooleanValue SUCK_ENTITIES;
     public static final ModConfigSpec.DoubleValue DESTRUCTION_DIAMETER;
     public static final ModConfigSpec.IntValue BLOCKS_PER_TICK;
@@ -40,6 +45,15 @@ public final class OrbitalConfig {
         COOLDOWN = builder
             .comment("Cooldown of the Railgun in ticks")
             .defineInRange("cooldown", 2400, 1800, Integer.MAX_VALUE);
+        CONSUMED_ON_USE = builder
+            .comment("Whether the Railgun should be consumed on use")
+            .define("consumeOnUse", false);
+        USE_ENERGY = builder
+            .comment("Whether the Railgun should use energy")
+            .define("useEnergy", false);
+        ENERGY_COST = builder
+            .comment("How much Energy the Railgun should use if enabled")
+            .defineInRange("energyCost", 100000000, 0, Integer.MAX_VALUE);
         STRIKE_DAMAGE = builder
             .comment("Damage of the Orbital Strike")
             .defineInRange("strikeDamage", 80, 0, Integer.MAX_VALUE);
@@ -51,6 +65,9 @@ public final class OrbitalConfig {
                 "minecraft:end_portal",
                 "minecraft:barrier"
             ), o -> o instanceof String);
+        BLACKLISTED_DIMENSIONS = builder
+            .comment("Dimensions where orbital strikes are banned.")
+            .defineList("blacklistedDimensions", Collections.emptyList(), o -> o instanceof String);
         SUCK_ENTITIES = builder
                 .comment("Whether entities are pulled towards the strike before detonation.")
                 .define("suckEntities", true);
