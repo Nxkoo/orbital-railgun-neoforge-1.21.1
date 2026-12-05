@@ -2,7 +2,6 @@ package com.github.nxkoo.orbitalrailgunneoforge.item;
 
 import com.github.nxkoo.orbitalrailgunneoforge.client.item.OrbitalRailgunRenderer;
 import com.github.nxkoo.orbitalrailgunneoforge.config.OrbitalConfig;
-import com.github.nxkoo.orbitalrailgunneoforge.registry.ModSounds;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
 import net.minecraft.network.chat.Component;
@@ -58,9 +57,6 @@ public class OrbitalRailgunItem extends Item implements GeoItem {
         }
 
         player.startUsingItem(hand);
-        if ( level.isClientSide /*&& ModSounds.SCOPE_ON.isPresent()*/ ) {
-            player.playSound(ModSounds.SCOPE_ON.get(), 1.0F, 1.0F);
-        }
         return InteractionResultHolder.consume(stack);
     }
 

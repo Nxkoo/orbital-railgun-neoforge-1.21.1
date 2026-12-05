@@ -3,7 +3,6 @@ package com.github.nxkoo.orbitalrailgunneoforge.network;
 import com.github.nxkoo.orbitalrailgunneoforge.ForgeOrbitalRailgunMod;
 import com.github.nxkoo.orbitalrailgunneoforge.config.OrbitalConfig;
 import com.github.nxkoo.orbitalrailgunneoforge.item.OrbitalRailgunItem;
-import com.github.nxkoo.orbitalrailgunneoforge.registry.ModSounds;
 import com.github.nxkoo.orbitalrailgunneoforge.util.OrbitalRailgunStrikeManager;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.core.BlockPos;
@@ -12,7 +11,6 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.neoforged.neoforge.capabilities.Capabilities;
@@ -90,13 +88,6 @@ public record C2S_RequestFire(BlockPos target) implements CustomPacketPayload {
             }
 
             railgun.applyCooldown(player);
-            level.playSound(
-                    null,
-                    player.getX(), player.getY(), player.getZ(),
-                    ModSounds.RAILGUN_SHOOT.get(),
-                    SoundSource.PLAYERS,
-                    1.6f, 1.0f
-            );
 
             OrbitalRailgunStrikeManager.startStrike(player, sanitizedTarget);
         });

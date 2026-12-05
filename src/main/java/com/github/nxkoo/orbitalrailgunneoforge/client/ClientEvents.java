@@ -418,7 +418,7 @@ import java.util.Set;
         float width = renderTarget.width > 0 ? renderTarget.width : renderTarget.viewWidth;
         float height = renderTarget.height > 0 ? renderTarget.height : renderTarget.viewHeight;
 
-        float strikeRadius = state.getTransientVisualStrikeRadius()
+        float strikeRadius = state.getVisualStrikeRadius()
                 .orElse((float) (OrbitalConfig.DESTRUCTION_DIAMETER.get() * 0.5D));
 
         for (PostPass pass : passes) {
