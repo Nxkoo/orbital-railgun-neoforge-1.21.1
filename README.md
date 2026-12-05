@@ -81,6 +81,7 @@ If the targeting effect appears pinned to a screen corner, test without shaderpa
 * **Nxkoo** - NeoForge 1.21.1 Port & Maintainer.
 * **Mishkis** - Original Mod Author. The NeoForge recipe retains [Mishkis's original crafting pattern](https://github.com/Mishkis/orbital-railgun/blob/241a1c9ce5c902c5b0de190a06f22d9b5f851205/src/main/resources/data/orbital_railgun/recipes/orbital_railgun.json). The Brazilian Portuguese strings are based on the [original project’s PT-BR translation](https://github.com/Mishkis/orbital-railgun/blob/241a1c9ce5c902c5b0de190a06f22d9b5f851205/src/client/resources/assets/orbital_railgun/lang/pt_br.json).
 * **TysonTheEmber** - Previous Forge Porting work.
+* **hyisnoob** - [Sound effects from Orbital Railgun Reforged](https://www.curseforge.com/minecraft/mc-mods/orbital-railgun-reforged).
 
 ## License
 

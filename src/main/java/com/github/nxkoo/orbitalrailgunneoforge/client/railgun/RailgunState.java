@@ -49,8 +49,7 @@ public final class RailgunState {
     private Vec3 strikePos = Vec3.ZERO;
     private ResourceKey<Level> strikeDimension;
 
-    private float transientVisualStrikeRadius = Float.NaN;
-    private int transientVisualStrikeRadiusTicks;
+    private float visualStrikeRadius = Float.NaN;
 
     private RailgunState() {}
 
@@ -95,13 +94,6 @@ public final class RailgunState {
                 clearStrike();
             } else if (minecraft.level == null || minecraft.level.dimension() != strikeDimension) {
                 clearStrike();
-            }
-        }
-
-        if (transientVisualStrikeRadiusTicks > 0) {
-            transientVisualStrikeRadiusTicks--;
-            if (transientVisualStrikeRadiusTicks <= 0) {
-                transientVisualStrikeRadius = Float.NaN;
             }
         }
     }
@@ -224,11 +216,12 @@ public final class RailgunState {
         return activeRailgun;
     }
 
-    public void onStrikeStarted(BlockPos blockPos, ResourceKey<Level> dimension) {
+    public void onStrikeStarted(BlockPos blockPos, ResourceKey<Level> dimension, float radius) {
         strikeActive = true;
         strikeTicks = 0;
         strikePos = Vec3.atCenterOf(blockPos);
         strikeDimension = dimension;
+        visualStrikeRadius = Math.max(0.0F, radius);
     }
 
     public boolean isStrikeActive() {
@@ -252,19 +245,10 @@ public final class RailgunState {
         strikeTicks = 0;
         strikePos = Vec3.ZERO;
         strikeDimension = null;
-        transientVisualStrikeRadius = Float.NaN;
-        transientVisualStrikeRadiusTicks = 0;
+        visualStrikeRadius = Float.NaN;
     }
 
-    public void setTransientVisualStrikeRadius(float radius, int ttlTicks) {
-        transientVisualStrikeRadius = Math.max(0.0F, radius);
-        transientVisualStrikeRadiusTicks = Math.max(0, ttlTicks);
-    }
-
-    public Optional<Float> getTransientVisualStrikeRadius() {
-        if (transientVisualStrikeRadiusTicks > 0 && !Float.isNaN(transientVisualStrikeRadius)) {
-            return Optional.of(transientVisualStrikeRadius);
-        }
-        return Optional.empty();
+    public Optional<Float> getVisualStrikeRadius() {
+        return Float.isNaN(visualStrikeRadius) ? Optional.empty() : Optional.of(visualStrikeRadius);
     }
 }

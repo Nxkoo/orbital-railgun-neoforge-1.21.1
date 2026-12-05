@@ -3,7 +3,6 @@ package com.github.nxkoo.orbitalrailgunneoforge.network;
 import com.github.nxkoo.orbitalrailgunneoforge.ForgeOrbitalRailgunMod;
 import com.github.nxkoo.orbitalrailgunneoforge.client.railgun.RailgunState;
 import io.netty.buffer.ByteBuf;
-import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -39,9 +38,6 @@ public record S2C_PlayStrikeEffects(BlockPos pos, ResourceKey<Level> dimension, 
 
     @OnlyIn(Dist.CLIENT)
     private static void handleClient(S2C_PlayStrikeEffects packet) {
-        Minecraft mc = Minecraft.getInstance();
-        RailgunState state = RailgunState.getInstance();
-        state.onStrikeStarted(packet.pos(), packet.dimension());
-        state.setTransientVisualStrikeRadius(packet.serverStrikeRadius(), 40);
+        RailgunState.getInstance().onStrikeStarted(packet.pos(), packet.dimension(), packet.serverStrikeRadius());
     }
 }

@@ -10,8 +10,12 @@ import it.unimi.dsi.fastutil.longs.LongSet;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.gameevent.GameEvent;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
@@ -104,12 +108,14 @@ public final class StrikeExecutor {
 
             if (!allowUnbreakables && state.getDestroySpeed(work.level, pos) < 0) continue;
 
-            boolean isFluid = !state.getFluidState().isEmpty();
-            if (drop && !isFluid) {
-                work.level.destroyBlock(pos, true, null); // heavier (loot, entities)
-            } else {
-                // For fluids (and when not dropping), just vaporize to avoid bucket loot attempts
-                work.level.setBlock(pos, Blocks.AIR.defaultBlockState(), 3); // block update + clients
+            boolean dropLoot = drop && state.getFluidState().isEmpty();
+            if (dropLoot) {
+                BlockEntity blockEntity = state.hasBlockEntity() ? work.level.getBlockEntity(pos) : null;
+                Block.dropResources(state, work.level, pos, blockEntity, null, ItemStack.EMPTY);
+            }
+            // Avoid emitting a vanilla block-break sound and particles for every block.
+            if (work.level.setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL) && dropLoot) {
+                work.level.gameEvent(GameEvent.BLOCK_DESTROY, pos, GameEvent.Context.of(state));
             }
         }
     }
