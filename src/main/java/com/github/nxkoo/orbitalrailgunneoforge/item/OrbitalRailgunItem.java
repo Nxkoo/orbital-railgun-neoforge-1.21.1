@@ -20,13 +20,13 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
+import net.neoforged.neoforge.energy.IEnergyStorage;
 import software.bernie.geckolib.animatable.GeoItem;
 import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
 import software.bernie.geckolib.animation.AnimatableManager;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
 import java.util.List;
-import java.util.Optional;
 import java.util.function.Consumer;
 
 import static net.minecraft.ChatFormatting.GRAY;
@@ -84,14 +84,14 @@ public class OrbitalRailgunItem extends Item implements GeoItem {
     }
 
     private static float getRelativeEnergy(ItemStack stack) {
-        return Optional.ofNullable(stack.getCapability(Capabilities.EnergyStorage.ITEM))
-                .map(storage -> storage.getEnergyStored() / (float) storage.getMaxEnergyStored())
-                .orElse(0f);
+        IEnergyStorage storage = stack.getCapability(Capabilities.EnergyStorage.ITEM);
+        int capacity = storage == null ? 0 : storage.getMaxEnergyStored();
+        return capacity > 0 ? storage.getEnergyStored() / (float) capacity : 0f;
     }
 
     @Override
     public boolean isBarVisible(ItemStack stack) {
-        return OrbitalConfig.USE_ENERGY.get();
+        return OrbitalConfig.getRailgunEnergyCost() > 0;
     }
 
     @Override
@@ -132,18 +132,18 @@ public class OrbitalRailgunItem extends Item implements GeoItem {
     @Override
     public void appendHoverText( ItemStack stack, TooltipContext p_339594_, List<Component> tooltip, TooltipFlag p_41424_ ) {
 
-        // Energy bar info
-        Optional.ofNullable(stack.getCapability(Capabilities.EnergyStorage.ITEM)).ifPresent(energy -> {
+        IEnergyStorage energy = stack.getCapability(Capabilities.EnergyStorage.ITEM);
+        if (energy != null && energy.getMaxEnergyStored() > 0) {
             MutableComponent storedText = Component.literal(String.valueOf(energy.getEnergyStored())).withStyle(GREEN);
             MutableComponent capacityText = Component.literal(String.valueOf(energy.getMaxEnergyStored())).withStyle(GREEN);
             tooltip.add(Component.translatable("tooltip.orbital_railgun.energy", storedText, capacityText).withStyle(GRAY));
-        });
+        }
 
         // Basic one-line tooltip from lang file
         tooltip.add(net.minecraft.network.chat.Component.translatable(getDescriptionId(stack) + ".tooltip")
                 .withStyle(ChatFormatting.GRAY));
 
-        if (OrbitalConfig.CONSUMED_ON_USE.get()) {
+        if (OrbitalConfig.consumesRailgunOnUse()) {
             tooltip.add(net.minecraft.network.chat.Component.translatable("tooltip.orbital_railgun.consumed_on_use")
                     .withStyle(ChatFormatting.RED, ChatFormatting.ITALIC));
         }

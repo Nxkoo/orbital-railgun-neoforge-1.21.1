@@ -57,6 +57,7 @@ public class ForgeOrbitalRailgunMod {
 
         modContainer.registerConfig(ModConfig.Type.COMMON, OrbitalConfig.COMMON_SPEC);
         modContainer.registerConfig(ModConfig.Type.CLIENT, OrbitalConfig.CLIENT_SPEC);
+        modContainer.registerConfig(ModConfig.Type.SERVER, OrbitalConfig.SERVER_SPEC);
 
         modEventBus.addListener(this::registerCapabilities);
         modEventBus.addListener(this::addCreative);
@@ -71,7 +72,7 @@ public class ForgeOrbitalRailgunMod {
     }
 
     private void registerCapabilities(RegisterCapabilitiesEvent event) {
-        event.registerItem(Capabilities.EnergyStorage.ITEM, (stack, ctx) -> RailgunEnergyStorage.of(stack), ORBITAL_RAILGUN.get());
+        event.registerItem(Capabilities.EnergyStorage.ITEM, (stack, ctx) -> new RailgunEnergyStorage(stack), ORBITAL_RAILGUN.get());
     }
 
     public static ResourceLocation id( String path ) {
