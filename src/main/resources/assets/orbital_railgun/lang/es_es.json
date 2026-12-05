@@ -1,0 +1,17 @@
+{
+  "item.orbital_railgun.orbital_railgun": "Cañón Orbital",
+  "item.orbital_railgun.orbital_railgun.tooltip": "Solicita un ataque orbital.",
+  "item.orbital_railgun.orbital_railgun.tooltip.shift1": "Mantén pulsado el botón derecho para apuntar y haz clic con el izquierdo para disparar.",
+  "item.orbital_railgun.orbital_railgun.tooltip.shift2": "Altamente configurable.",
+  "item.orbital_railgun.orbital_railgun.tooltip.shift3": "Los efectos de apuntado e impacto se desactivan si hay un paquete de sombreadores activo en Oculus o Iris.",
+  "item.orbital_railgun.orbital_railgun.invalid_dimension": "Los ataques orbitales están bloqueados en esta dimensión.",
+  "item.orbital_railgun.orbital_railgun.no_energy": "No hay suficiente energía para disparar.",
+  "tooltip.orbital_railgun.energy": "Energía: %s / %s FE",
+  "tooltip.orbital_railgun.consumed_on_use": "Se consume al disparar",
+  "tooltip.orbital_railgun.hold_shift": "Mantén pulsada la tecla ⇧ Mayús para ver los detalles",
+  "death.attack.strike": "%1$s fue destruido por un Ataque Orbital",
+  "subtitles.orbital_railgun.equip": "Cañón orbital equipado",
+  "subtitles.orbital_railgun.scope_on": "Mira en línea",
+  "subtitles.orbital_railgun.railgun_shoot": "Cañón orbital dispara",
+  "creativetab.orbital_railgun": "Cañón Orbital"
+}

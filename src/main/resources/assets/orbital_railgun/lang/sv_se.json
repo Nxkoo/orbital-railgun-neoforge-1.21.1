@@ -1,0 +1,17 @@
+{
+  "item.orbital_railgun.orbital_railgun": "Orbital Railgun",
+  "item.orbital_railgun.orbital_railgun.tooltip": "Anropar ett orbitalt angrepp.",
+  "item.orbital_railgun.orbital_railgun.tooltip.shift1": "Håll ned höger musknapp för att sikta och klicka med vänster musknapp för att skjuta.",
+  "item.orbital_railgun.orbital_railgun.tooltip.shift2": "Kan anpassas med flera inställningar.",
+  "item.orbital_railgun.orbital_railgun.tooltip.shift3": "Sikt- och träffeffekterna är avstängda när ett shaderpaket är aktivt i Oculus eller Iris.",
+  "item.orbital_railgun.orbital_railgun.invalid_dimension": "Orbitala angrepp är blockerade i den här dimensionen.",
+  "item.orbital_railgun.orbital_railgun.no_energy": "Inte tillräckligt med energi för att skjuta.",
+  "tooltip.orbital_railgun.energy": "Energi: %s / %s FE",
+  "tooltip.orbital_railgun.consumed_on_use": "Förbrukas vid avfyrning",
+  "tooltip.orbital_railgun.hold_shift": "Håll ned ⇧ Shift för detaljer",
+  "death.attack.strike": "%1$s blev utplånad av en Orbital Attack",
+  "subtitles.orbital_railgun.equip": "Orbital railgun utrustad",
+  "subtitles.orbital_railgun.scope_on": "Sikte online",
+  "subtitles.orbital_railgun.railgun_shoot": "Orbital railgun skjuter",
+  "creativetab.orbital_railgun": "Orbital Railgun"
+}

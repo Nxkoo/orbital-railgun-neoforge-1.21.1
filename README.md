@@ -2,7 +2,7 @@
 <img src="docs/images/orbital-railgun-cover.png" alt="Illustration of a blue orbital beam striking a voxel landscape at dusk" width="100%">
 <h1>Orbital Railgun</h1>
 <p><strong>Call down an orbital strike in Minecraft Java Edition.</strong></p>
-<p>NeoForge 21.1.x · Minecraft 1.21.1 · Java 21 · English and Brazilian Portuguese</p>
+<p>NeoForge 21.1.x · Minecraft 1.21.1 · Java 21 · 15 languages</p>
 <p><a href="https://www.curseforge.com/minecraft/mc-mods/orbital-railgun-neoforge-1-21-1">Download on CurseForge</a> · <a href="#survival-recipe">Survival recipe</a> · <a href="#configuration">Server configuration</a> · <a href="#build-from-source">Build from source</a></p>
 </div>
 
@@ -107,6 +107,7 @@ The JAR is written to `build/libs/`.
 
 - **Nxkoo** — NeoForge port and maintenance.
 - **Mishkis** — original [Orbital Railgun](https://github.com/Mishkis/orbital-railgun). The port preserves the [original crafting recipe](https://github.com/Mishkis/orbital-railgun/blob/241a1c9ce5c902c5b0de190a06f22d9b5f851205/src/main/resources/data/orbital_railgun/recipes/orbital_railgun.json) and builds on the [original Brazilian Portuguese translation](https://github.com/Mishkis/orbital-railgun/blob/241a1c9ce5c902c5b0de190a06f22d9b5f851205/src/client/resources/assets/orbital_railgun/lang/pt_br.json).
+- **KingIronMan2011 and upstream contributors** — the [original translation pack](https://github.com/Mishkis/orbital-railgun/pull/9), adapted here for NeoForge. See the [upstream MIT notice](src/main/resources/META-INF/LICENSE-MISHKIS).
 - **TysonTheEmber** — Forge porting work on [Orbital Railgun Reforged](https://www.curseforge.com/minecraft/mc-mods/orbital-railgun-reforged).
 - **hyisnoob** — sound effects from [Orbital Railgun Reforged](https://www.curseforge.com/minecraft/mc-mods/orbital-railgun-reforged).
 - **wchen1990** — original contribution for [FE, single-use mode and blocked dimensions](https://github.com/Nxkoo/orbital-railgun-neoforge-1.21.1/pull/2).

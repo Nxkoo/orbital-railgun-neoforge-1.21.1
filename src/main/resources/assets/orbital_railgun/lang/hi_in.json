@@ -1,0 +1,17 @@
+{
+  "item.orbital_railgun.orbital_railgun": "कक्षीय रेलगन",
+  "item.orbital_railgun.orbital_railgun.tooltip": "कक्षीय हमला बुलाती है।",
+  "item.orbital_railgun.orbital_railgun.tooltip.shift1": "निशाना लगाने के लिए माउस का दायाँ बटन दबाए रखें, फिर फ़ायर करने के लिए बायाँ बटन क्लिक करें।",
+  "item.orbital_railgun.orbital_railgun.tooltip.shift2": "सेटिंग्स बदली जा सकती हैं।",
+  "item.orbital_railgun.orbital_railgun.tooltip.shift3": "Oculus या Iris में शेडर पैक सक्रिय होने पर निशाने और हमले के प्रभाव बंद रहते हैं।",
+  "item.orbital_railgun.orbital_railgun.invalid_dimension": "इस आयाम में कक्षीय हमले की अनुमति नहीं है।",
+  "item.orbital_railgun.orbital_railgun.no_energy": "फ़ायर करने के लिए पर्याप्त ऊर्जा नहीं है।",
+  "tooltip.orbital_railgun.energy": "ऊर्जा: %s / %s FE",
+  "tooltip.orbital_railgun.consumed_on_use": "फ़ायर करने पर रेलगन खर्च हो जाती है",
+  "tooltip.orbital_railgun.hold_shift": "जानकारी देखने के लिए ⇧ Shift दबाए रखें",
+  "death.attack.strike": "%1$s को कक्षीय हमले से नष्ट कर दिया गया",
+  "subtitles.orbital_railgun.equip": "कक्षीय रेलगन सुसज्जित",
+  "subtitles.orbital_railgun.scope_on": "दायरा ऑनलाइन",
+  "subtitles.orbital_railgun.railgun_shoot": "कक्षीय रेलगन फायर करता है",
+  "creativetab.orbital_railgun": "कक्षीय रेलगन"
+}

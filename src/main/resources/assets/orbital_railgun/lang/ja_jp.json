@@ -1,0 +1,17 @@
+{
+  "item.orbital_railgun.orbital_railgun": "オービタルレールガン",
+  "item.orbital_railgun.orbital_railgun.tooltip": "軌道攻撃を要請します。",
+  "item.orbital_railgun.orbital_railgun.tooltip.shift1": "右クリックを長押しして照準を合わせ、左クリックで発射します。",
+  "item.orbital_railgun.orbital_railgun.tooltip.shift2": "細かく設定できます。",
+  "item.orbital_railgun.orbital_railgun.tooltip.shift3": "Oculus または Iris でシェーダーパックが有効な間は、照準と着弾のエフェクトが無効になります。",
+  "item.orbital_railgun.orbital_railgun.invalid_dimension": "このディメンションでは軌道攻撃を要請できません。",
+  "item.orbital_railgun.orbital_railgun.no_energy": "発射に必要なエネルギーが足りません。",
+  "tooltip.orbital_railgun.energy": "エネルギー：%s / %s FE",
+  "tooltip.orbital_railgun.consumed_on_use": "発射すると消費されます",
+  "tooltip.orbital_railgun.hold_shift": "⇧ Shift を長押しすると詳細を表示します",
+  "death.attack.strike": "%1$s は軌道攻撃によって消滅しました",
+  "subtitles.orbital_railgun.equip": "オービタルレールガンが装備された",
+  "subtitles.orbital_railgun.scope_on": "スコープがオンライン",
+  "subtitles.orbital_railgun.railgun_shoot": "オービタルレールガンが発射される",
+  "creativetab.orbital_railgun": "オービタルレールガン"
+}
