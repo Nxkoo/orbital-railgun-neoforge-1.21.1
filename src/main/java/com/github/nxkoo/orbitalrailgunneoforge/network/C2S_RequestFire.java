@@ -7,12 +7,16 @@ import com.github.nxkoo.orbitalrailgunneoforge.registry.ModSounds;
 import com.github.nxkoo.orbitalrailgunneoforge.util.OrbitalRailgunStrikeManager;
 import io.netty.buffer.ByteBuf;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.energy.IEnergyStorage;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 
 public record C2S_RequestFire(BlockPos target) implements CustomPacketPayload {
@@ -32,6 +36,7 @@ public record C2S_RequestFire(BlockPos target) implements CustomPacketPayload {
     public static void handle(C2S_RequestFire packet, IPayloadContext context) {
         context.enqueueWork(() -> {
             if (!(context.player() instanceof ServerPlayer player)) return;
+            ServerLevel level = player.serverLevel();
 
             ItemStack stack = player.getMainHandItem();
             OrbitalRailgunItem railgun;
@@ -48,8 +53,10 @@ public record C2S_RequestFire(BlockPos target) implements CustomPacketPayload {
 
             if (player.getCooldowns().isOnCooldown(railgun)) return;
 
-            railgun.applyCooldown(player);
-            ServerLevel level = player.serverLevel();
+            if (OrbitalConfig.isDimensionBlacklisted(level.dimension().location())) {
+                player.displayClientMessage(Component.translatable("item.orbital_railgun.orbital_railgun.invalid_dimension"), true);
+                return;
+            }
 
             double maxRange = Math.max(0.0D, OrbitalConfig.RANGE.get());
             double dx = packet.target.getX() - player.getX();
@@ -60,12 +67,29 @@ public record C2S_RequestFire(BlockPos target) implements CustomPacketPayload {
             }
             int x = packet.target.getX();
             int z = packet.target.getZ();
-            int surfaceY = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, x, z);
-            BlockPos sanitizedTarget = new BlockPos(x, surfaceY, z);
-            if (!level.hasChunkAt(sanitizedTarget)) {
+            if (!level.hasChunkAt(packet.target)) {
                 return;
             }
+            int surfaceY = level.getHeight(Heightmap.Types.MOTION_BLOCKING, x, z);
+            BlockPos sanitizedTarget = new BlockPos(x, surfaceY, z);
 
+            if (!player.isCreative()) {
+                int energyCost = OrbitalConfig.getRailgunEnergyCost();
+                if (energyCost > 0) {
+                    IEnergyStorage storage = stack.getCapability(Capabilities.EnergyStorage.ITEM);
+                    if (storage == null || storage.extractEnergy(energyCost, true) < energyCost) {
+                        player.displayClientMessage(Component.translatable("item.orbital_railgun.orbital_railgun.no_energy"), true);
+                        return;
+                    }
+                    storage.extractEnergy(energyCost, false);
+                }
+
+                if (OrbitalConfig.consumesRailgunOnUse()) {
+                    stack.consume(1, player);
+                }
+            }
+
+            railgun.applyCooldown(player);
             level.playSound(
                     null,
                     player.getX(), player.getY(), player.getZ(),

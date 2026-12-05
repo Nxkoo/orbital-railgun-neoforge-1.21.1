@@ -1,5 +1,6 @@
 package com.github.nxkoo.orbitalrailgunneoforge.config;
 
+import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.common.ModConfigSpec;
 import org.apache.commons.lang3.tuple.Pair;
 
@@ -8,6 +9,7 @@ import java.util.List;
 public final class OrbitalConfig {
     public static final ModConfigSpec COMMON_SPEC;
     public static final ModConfigSpec CLIENT_SPEC;
+    public static final ModConfigSpec SERVER_SPEC;
     public static final Client CLIENT;
     public static final ModConfigSpec.DoubleValue RANGE;
     public static final ModConfigSpec.DoubleValue MAX_BREAK_HARDNESS;
@@ -26,6 +28,11 @@ public final class OrbitalConfig {
     public static final ModConfigSpec.BooleanValue ALLOW_BLOCK_BREAK_IN_CLAIMS;
     public static final ModConfigSpec.BooleanValue ALLOW_EXPLOSIONS_IN_CLAIMS;
     public static final ModConfigSpec.BooleanValue OPS_BYPASS_CLAIMS;
+
+    private static final ModConfigSpec.BooleanValue CONSUMED_ON_USE;
+    private static final ModConfigSpec.BooleanValue USE_ENERGY;
+    private static final ModConfigSpec.IntValue ENERGY_COST;
+    private static final ModConfigSpec.ConfigValue<List<? extends String>> BLACKLISTED_DIMENSIONS;
 
     static {
         ModConfigSpec.Builder builder = new ModConfigSpec.Builder();
@@ -103,9 +110,43 @@ public final class OrbitalConfig {
         CLIENT = client.getLeft();
         CLIENT_SPEC = client.getRight();
 
+        ModConfigSpec.Builder server = new ModConfigSpec.Builder();
+        server.push("orbitalStrike");
+        CONSUMED_ON_USE = server
+                .comment("Whether a successful shot consumes the railgun outside Creative mode.")
+                .define("consumeOnUse", false);
+        USE_ENERGY = server
+                .comment("Whether firing the railgun outside Creative mode costs FE.")
+                .define("useEnergy", false);
+        ENERGY_COST = server
+                .comment("FE required for one shot and maximum FE stored by the railgun.")
+                .defineInRange("energyCost", 100000000, 0, Integer.MAX_VALUE);
+        BLACKLISTED_DIMENSIONS = server
+                .comment("Dimension IDs where the railgun cannot be fired.")
+                .defineListAllowEmpty("blacklistedDimensions", List.<String>of(), () -> "minecraft:the_nether",
+                        value -> value instanceof String id && ResourceLocation.tryParse(id) != null);
+        server.pop();
+        SERVER_SPEC = server.build();
     }
 
     private OrbitalConfig() {}
+
+    public static int getRailgunEnergyCost() {
+        return SERVER_SPEC.isLoaded() && USE_ENERGY.get() ? ENERGY_COST.get() : 0;
+    }
+
+    public static boolean consumesRailgunOnUse() {
+        return SERVER_SPEC.isLoaded() && CONSUMED_ON_USE.get();
+    }
+
+    public static boolean isDimensionBlacklisted(ResourceLocation dimensionId) {
+        for (String id : BLACKLISTED_DIMENSIONS.get()) {
+            if (dimensionId.equals(ResourceLocation.tryParse(id))) {
+                return true;
+            }
+        }
+        return false;
+    }
 
     public static boolean isBlockBlacklistedNormalized(String blockId) {
         if (blockId == null) return false;

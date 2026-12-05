@@ -387,7 +387,7 @@ import java.util.Set;
         OrbitalRailgunItem item = state.getActiveRailgunItem();
         if (item == null) return;
 
-        item.applyCooldown(player);
+        player.getCooldowns().addCooldown(item, 10);
         minecraft.gameMode.releaseUsingItem(player);
         state.markFired();
         PacketDistributor.sendToServer(new C2S_RequestFire(target));

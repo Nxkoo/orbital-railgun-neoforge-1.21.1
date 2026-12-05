@@ -40,7 +40,16 @@ To run the mod in a development environment:
 
 ## ⚙️ Configuration
 
-Configuration files are located in `config/orbital_railgun-common.toml`.
+General settings are located in `config/orbital_railgun-common.toml`.
+
+### Railgun Use
+
+These settings are under `[orbitalStrike]` in `config/orbital_railgun-server.toml` and are synced to connected clients. A world can override them in its `serverconfig` directory.
+
+- `blacklistedDimensions` lists dimension IDs where the railgun cannot fire, such as `minecraft:the_nether`. The default list is empty.
+- `useEnergy` enables an FE cost outside Creative mode. It defaults to `false`.
+- `energyCost` sets the FE required for one shot and the railgun's storage capacity. The default is 100,000,000 FE.
+- `consumeOnUse` consumes the railgun after an accepted shot outside Creative mode. It defaults to `false`.
 
 ### Claim Protection
 
