@@ -1,0 +1,17 @@
+{
+  "item.orbital_railgun.orbital_railgun": "Canhão Orbital",
+  "item.orbital_railgun.orbital_railgun.tooltip": "Chama um ataque orbital devastador.",
+  "item.orbital_railgun.orbital_railgun.tooltip.shift1": "⚡ Segure o botão direito para mirar e clique com o esquerdo para disparar.",
+  "item.orbital_railgun.orbital_railgun.tooltip.shift2": "⚙ Altamente configurável",
+  "item.orbital_railgun.orbital_railgun.tooltip.shift3": "⚠ Os efeitos visuais ficam desativados enquanto um pacote de shaders estiver ativo no Oculus ou no Iris.",
+  "item.orbital_railgun.orbital_railgun.invalid_dimension": "Ataques orbitais estão bloqueados nesta dimensão.",
+  "item.orbital_railgun.orbital_railgun.no_energy": "Energia insuficiente para disparar.",
+  "tooltip.orbital_railgun.energy": "Energia: %s / %s FE",
+  "tooltip.orbital_railgun.consumed_on_use": "O canhão é consumido ao disparar",
+  "tooltip.orbital_railgun.hold_shift": "Segure ⇧ Shift para ver os detalhes",
+  "death.attack.strike": "%1$s foi obliterado por um Ataque Orbital",
+  "subtitles.orbital_railgun.equip": "Canhão orbital equipado",
+  "subtitles.orbital_railgun.scope_on": "Mira online",
+  "subtitles.orbital_railgun.railgun_shoot": "Canhão orbital dispara",
+  "creativetab.orbital_railgun": "Canhão Orbital"
+}
