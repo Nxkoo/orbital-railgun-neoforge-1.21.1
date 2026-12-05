@@ -1,88 +1,116 @@
-# Orbital Railgun (NeoForge 1.21.1)
+<div align="center">
+<img src="docs/images/orbital-railgun-cover.png" alt="Illustration of a blue orbital beam striking a voxel landscape at dusk" width="100%">
+<h1>Orbital Railgun</h1>
+<p><strong>Call down an orbital strike in Minecraft Java Edition.</strong></p>
+<p>NeoForge 21.1.x · Minecraft 1.21.1 · Java 21 · English and Brazilian Portuguese</p>
+<p><a href="https://www.curseforge.com/minecraft/mc-mods/orbital-railgun-neoforge-1-21-1">Download on CurseForge</a> · <a href="#survival-recipe">Survival recipe</a> · <a href="#configuration">Server configuration</a> · <a href="#build-from-source">Build from source</a></p>
+</div>
 
-This project is a **NeoForge (Minecraft 1.21.1)** port of the original [Orbital Railgun](https://github.com/Mishkis/orbital-railgun) mod by Mishkis.
-Maintained and ported by **Nxkoo**.
+A NeoForge port of [Mishkis’s Orbital Railgun](https://github.com/Mishkis/orbital-railgun), maintained by **Nxkoo**. Craft the railgun in Survival, lock onto a target and watch the strike pull in nearby entities before carving a crater. Server owners can set the cost in Forge Energy, make the railgun single-use, and block firing in selected dimensions.
 
-It targets **Java 21** and utilizes the NeoForge event bus system to bring high-fidelity railgun mechanics and shaders to modern Minecraft versions.
+## Install and play
 
-## 🚀 Notable Port Changes
+1. Use **Minecraft Java Edition 1.21.1** with **NeoForge 21.1.x** and **Java 21**.
+2. Install the [Orbital Railgun JAR](https://www.curseforge.com/minecraft/mc-mods/orbital-railgun-neoforge-1-21-1/files/all) and [GeckoLib 4.7 or later for NeoForge 1.21.1](https://www.curseforge.com/minecraft/mc-mods/geckolib) in your `mods` folder. For multiplayer, install both on the server and on each client.
+3. Craft and equip the railgun. **Hold right-click to aim**, then **left-click to fire** once the aim has warmed up.
 
-* **NeoForge Architecture:** The codebase has been migrated to support the NeoForge 21.1.x architecture.
-    * Fixed event bus subscriptions to separate `MOD` bus (initialization) and `GAME` bus (ticking/rendering) correctly.
-    * Updated `ClientTickEvent` implementation to support the new non-abstract NeoForge event structure.
-* **Rendering Pipeline:** Post-processing is implemented using the vanilla `PostChain` API and custom shader instances, mirroring the original visual effects.
-    * Includes compatibility checks for **Iris/Oculus**: The mod automatically detects active shaderpacks and adjusts the railgun rendering pipeline to prevent conflicts/crashes.
-* **State Management:** `RailgunState` tracks charging, cooldowns, and strike data. Logic has been updated to handle 1.21 game loop changes.
-* **Claims Compatibility:** Integrated support for **FTB Chunks** and **Open Parties & Claims**. The railgun respects land claims with configurable rules for griefing prevention.
+CurseForge hosts the published builds. To use the current source changes before the next release, [build the JAR locally](#build-from-source).
 
-## 🛠️ Development
+## Survival recipe
 
-* **Java 21** toolchain (Required for Minecraft 1.21+).
-* **NeoForge** (21.1.x).
-* **GeckoLib 4** (Required dependency for animations).
-* Built JARs should contain `META-INF/neoforge.mods.toml` only; the legacy Forge `META-INF/mods.toml` is intentionally not packaged.
+Use a crafting table and leave the bottom-right slot empty. The original pattern makes **one Orbital Railgun**.
 
-### Building
+| Left | Center | Right |
+| :--- | :--- | :--- |
+| Glass Pane | Netherite Ingot | Emerald |
+| Nether Star | Block of Netherite | Netherite Ingot |
+| Lapis Lazuli | Redstone Dust | — |
 
-To build the mod JAR:
+## What happens after you fire
 
-```bash
-./gradlew build
-```
+The beam builds over the target. Nearby entities begin moving toward the impact site about 20 seconds in, and the strike lands around 35 seconds at a normal server tick rate. Water and lava within the affected area can be vaporized. Bedrock is on the default block blacklist.
 
-### Running the Client
+> [!WARNING]
+> Orbital strikes use bright flashes, fast-moving lights and chromatic aberration.
 
-To run the mod in a development environment:
+![In-game capture of the orbital strike moments before impact](docs/images/strike-pre-impact.png)
 
-```bash
-./gradlew runClient
-```
+*Captured in NeoForge 1.21.1 with a 12-block strike radius and no external shaderpack.*
 
-## ⚙️ Configuration
+## Configuration
 
-General settings are located in `config/orbital_railgun-common.toml`.
+| File | Controls |
+| :--- | :--- |
+| `config/orbital_railgun-server.toml` | FE requirement, single-use mode and blocked dimensions. These settings sync to connected clients. A world can provide its own copy in its `serverconfig` directory. |
+| `config/orbital_railgun-common.toml` | Strike range, cooldown, damage, crater size, block destruction and claim protection. |
+| `config/orbital_railgun-client.toml` | Beam and targeting marker colors and opacity. |
 
-### Railgun Use
+### Energy, consumption and dimensions
 
-These settings are under `[orbitalStrike]` in `config/orbital_railgun-server.toml` and are synced to connected clients. A world can override them in its `serverconfig` directory.
+These options are under `[orbitalStrike]` in the **server** config.
 
-- `blacklistedDimensions` lists dimension IDs where the railgun cannot fire, such as `minecraft:the_nether`. The default list is empty.
-- `useEnergy` enables an FE cost outside Creative mode. It defaults to `false`.
-- `energyCost` sets the FE required for one shot and the railgun's storage capacity. The default is 100,000,000 FE.
-- `consumeOnUse` consumes the railgun after an accepted shot outside Creative mode. It defaults to `false`.
+| Setting | Default | Behavior |
+| :--- | :--- | :--- |
+| `useEnergy` | `false` | Requires FE for shots outside Creative. The railgun can receive FE from a compatible charger. |
+| `energyCost` | `100000000` | Sets both the FE cost of one shot and the railgun’s storage capacity when FE is enabled. |
+| `consumeOnUse` | `false` | Consumes the railgun after an accepted shot outside Creative. |
+| `blacklistedDimensions` | `[]` | Blocks the railgun from firing in listed dimensions. Use dimension IDs such as `minecraft:the_nether`. |
 
-### Claim Protection
+<details>
+<summary><strong>Strike balance and terrain</strong></summary>
 
-* `respectClaims`: Master switch for FTB Chunks/OPAC protection.
-* `allowEntityDamageInClaims`: Allow damaging mobs/players inside claimed chunks.
-* `allowBlockBreakInClaims`: Allow the explosion to break blocks in claimed chunks.
-* `opsBypassClaims`: Server operators bypass all claim checks.
+These options are under <code>[orbitalStrike]</code> in the <strong>common</strong> config.
 
-### Visuals & Balance
+| Setting | Default | Behavior |
+| :--- | :--- | :--- |
+| `range` | `256` | Maximum targeting range in blocks. |
+| `cooldown` | `2400` | Cooldown in ticks. |
+| `strikeDamage` | `80` | Base impact damage. |
+| `destructionDiameter` | `16` | Strike diameter in blocks. |
+| `suckEntities` | `true` | Pulls nearby entities toward the target before impact. |
+| `maxBreakHardness` | `50` | Limits the hardness of solid blocks the strike can break. |
+| `blacklistedBlocks` | Bedrock, end portal frames, end portals and barriers | Keeps listed blocks out of the strike’s destruction pass. |
+| `minDestroyY` | `-64` | Lowest Y level affected, clamped to the world’s minimum build height. |
+| `blocksPerTick` | `2000` | Limits the number of queued positions processed per tick. |
+| `dropBlocks` | `false` | Drops loot from destroyed dry blocks when enabled. |
 
-* `destructionDiameter`: The size of the crater created by the strike.
-* `maxBreakHardness`: Maximum block hardness the orbital strike can destroy.
-* `blocksPerTick`: Maximum number of blocks removed per server tick during an active strike.
+</details>
 
-## Beta Notes
+<details>
+<summary><strong>Claim protection and operator command</strong></summary>
 
-This beta includes the NeoForge 1.21.1 rendering stabilization pass. The targeting and strike post-processing effect was corrected to use the proper client render event bus and camera model-view matrix, fixing reports where the effect appeared pinned to the bottom-left of the screen.
+[FTB Chunks](https://www.curseforge.com/minecraft/mc-mods/ftb-chunks-forge) and [Open Parties and Claims](https://www.curseforge.com/minecraft/mc-mods/open-parties-and-claims) are optional integrations. The common config’s `[protection]` section has separate switches for FTB Chunks (`respectClaims`) and Open Parties and Claims (`respectOPACClaims`). Both are enabled by default when their integration is present. Entity damage, block breaking, explosions in claims, and operator bypass have their own settings.
 
-GeckoLib 4.7+ is required. FTB Chunks and Open Parties & Claims are optional compatibility integrations.
+Operators can schedule a strike at the terrain surface with `/orbitalstrike <x> <z> [power] [radius]`. The default power is `1`, and the default radius for this command is `3` blocks.
 
-## Shader Compatibility
+</details>
 
-The targeting and strike visuals use a NeoForge `PostChain`. Iris/Oculus shaderpacks are detected at runtime; when a shaderpack is active, the railgun post-processing chain is disabled to avoid framebuffer and depth-buffer conflicts.
+## Shader compatibility
 
-If the targeting effect appears pinned to a screen corner, test without shaderpacks first and report GPU, window mode, resolution, FOV, and whether Oculus/Iris is installed.
+With an **Iris or Oculus shaderpack active**, the mod disables its own targeting and strike post-processing to avoid conflicts. Turn the shaderpack off to see the railgun’s full visual effects.
 
-## ⚠️ Credits
+When reporting a rendering issue, include your GPU, resolution, window mode, FOV, and shaderpack status. For crashes, include the relevant part of `latest.log`.
 
-* **Nxkoo** - NeoForge 1.21.1 Port & Maintainer.
-* **Mishkis** - Original Mod Author. The NeoForge recipe retains [Mishkis's original crafting pattern](https://github.com/Mishkis/orbital-railgun/blob/241a1c9ce5c902c5b0de190a06f22d9b5f851205/src/main/resources/data/orbital_railgun/recipes/orbital_railgun.json). The Brazilian Portuguese strings are based on the [original project’s PT-BR translation](https://github.com/Mishkis/orbital-railgun/blob/241a1c9ce5c902c5b0de190a06f22d9b5f851205/src/client/resources/assets/orbital_railgun/lang/pt_br.json).
-* **TysonTheEmber** - Previous Forge Porting work.
-* **hyisnoob** - [Sound effects from Orbital Railgun Reforged](https://www.curseforge.com/minecraft/mc-mods/orbital-railgun-reforged).
+## Build from source
+
+Use the Gradle wrapper with a **Java 21** JDK.
+
+| Task | Windows | macOS / Linux |
+| :--- | :--- | :--- |
+| Build the JAR | `gradlew.bat build` | `./gradlew build` |
+| Run the development client | `gradlew.bat runClient` | `./gradlew runClient` |
+| Run the development server | `gradlew.bat runServer` | `./gradlew runServer` |
+
+The JAR is written to `build/libs/`.
+
+## Credits
+
+- **Nxkoo** — NeoForge port and maintenance.
+- **Mishkis** — original [Orbital Railgun](https://github.com/Mishkis/orbital-railgun). The port preserves the [original crafting recipe](https://github.com/Mishkis/orbital-railgun/blob/241a1c9ce5c902c5b0de190a06f22d9b5f851205/src/main/resources/data/orbital_railgun/recipes/orbital_railgun.json) and builds on the [original Brazilian Portuguese translation](https://github.com/Mishkis/orbital-railgun/blob/241a1c9ce5c902c5b0de190a06f22d9b5f851205/src/client/resources/assets/orbital_railgun/lang/pt_br.json).
+- **TysonTheEmber** — Forge porting work on [Orbital Railgun Reforged](https://www.curseforge.com/minecraft/mc-mods/orbital-railgun-reforged).
+- **hyisnoob** — sound effects from [Orbital Railgun Reforged](https://www.curseforge.com/minecraft/mc-mods/orbital-railgun-reforged).
+- **wchen1990** — original contribution for [FE, single-use mode and blocked dimensions](https://github.com/Nxkoo/orbital-railgun-neoforge-1.21.1/pull/2).
 
 ## License
 
-This project follows the license of the original repository. Please refer to the LICENSE file for details.
+Released under the [MIT License](LICENSE).
