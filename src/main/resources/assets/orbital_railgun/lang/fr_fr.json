@@ -1,0 +1,17 @@
+{
+  "item.orbital_railgun.orbital_railgun": "Canon Orbital",
+  "item.orbital_railgun.orbital_railgun.tooltip": "Déclenche une frappe orbitale.",
+  "item.orbital_railgun.orbital_railgun.tooltip.shift1": "Maintenez le bouton droit de la souris pour viser, puis cliquez avec le gauche pour tirer.",
+  "item.orbital_railgun.orbital_railgun.tooltip.shift2": "Largement configurable.",
+  "item.orbital_railgun.orbital_railgun.tooltip.shift3": "Les effets de visée et de frappe sont désactivés lorsqu’un pack de shaders est actif dans Oculus ou Iris.",
+  "item.orbital_railgun.orbital_railgun.invalid_dimension": "Les frappes orbitales sont bloquées dans cette dimension.",
+  "item.orbital_railgun.orbital_railgun.no_energy": "Pas assez d’énergie pour tirer.",
+  "tooltip.orbital_railgun.energy": "Énergie : %s / %s FE",
+  "tooltip.orbital_railgun.consumed_on_use": "Consommé au tir",
+  "tooltip.orbital_railgun.hold_shift": "Maintenez ⇧ Maj pour afficher les détails",
+  "death.attack.strike": "%1$s a été anéanti par une Frappe Orbitale",
+  "subtitles.orbital_railgun.equip": "Canon orbital équipé",
+  "subtitles.orbital_railgun.scope_on": "Viseur activé",
+  "subtitles.orbital_railgun.railgun_shoot": "Canon orbital tire",
+  "creativetab.orbital_railgun": "Canon Orbital"
+}

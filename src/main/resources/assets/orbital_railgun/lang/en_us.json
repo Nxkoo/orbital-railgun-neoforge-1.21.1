@@ -1,9 +1,9 @@
 {
   "item.orbital_railgun.orbital_railgun": "Orbital Railgun Reforged",
   "item.orbital_railgun.orbital_railgun.tooltip": "Calls down a devastating orbital strike.",
-  "item.orbital_railgun.orbital_railgun.tooltip.shift1": "⚡ Hold to charge; release at full power.",
+  "item.orbital_railgun.orbital_railgun.tooltip.shift1": "⚡ Hold right-click to aim, then left-click to fire.",
   "item.orbital_railgun.orbital_railgun.tooltip.shift2": "⚙ Highly configurable",
-  "item.orbital_railgun.orbital_railgun.tooltip.shift3": "⚠ Shader effects are incompatible with Oculus shader packs\nso you will not see the mods shader effects while using shader packs.",
+  "item.orbital_railgun.orbital_railgun.tooltip.shift3": "⚠ Targeting and strike effects are disabled while a shader pack is active in Oculus or Iris.",
   "item.orbital_railgun.orbital_railgun.invalid_dimension": "Orbital strike can not be called here",
   "item.orbital_railgun.orbital_railgun.no_energy": "Not enough energy!",
   "tooltip.orbital_railgun.energy": "Energy: %s / %s FE",

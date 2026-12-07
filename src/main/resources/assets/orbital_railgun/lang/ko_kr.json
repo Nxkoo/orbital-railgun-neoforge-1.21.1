@@ -1,0 +1,17 @@
+{
+  "item.orbital_railgun.orbital_railgun": "오비탈 레일건",
+  "item.orbital_railgun.orbital_railgun.tooltip": "궤도 공격을 요청합니다.",
+  "item.orbital_railgun.orbital_railgun.tooltip.shift1": "마우스 오른쪽 버튼을 누르고 조준한 뒤 왼쪽 버튼을 클릭해 발사합니다.",
+  "item.orbital_railgun.orbital_railgun.tooltip.shift2": "다양한 설정을 변경할 수 있습니다.",
+  "item.orbital_railgun.orbital_railgun.tooltip.shift3": "Oculus 또는 Iris에서 셰이더 팩이 활성화되어 있으면 조준 및 타격 효과가 비활성화됩니다.",
+  "item.orbital_railgun.orbital_railgun.invalid_dimension": "이 차원에서는 궤도 공격이 제한됩니다.",
+  "item.orbital_railgun.orbital_railgun.no_energy": "발사할 에너지가 부족합니다.",
+  "tooltip.orbital_railgun.energy": "에너지: %s / %s FE",
+  "tooltip.orbital_railgun.consumed_on_use": "발사하면 소모됩니다",
+  "tooltip.orbital_railgun.hold_shift": "자세한 내용은 ⇧ Shift 키를 길게 누르세요",
+  "death.attack.strike": "%1$s이(가) 궤도 공격으로 소멸되었습니다",
+  "subtitles.orbital_railgun.equip": "궤도 레일건 장착됨",
+  "subtitles.orbital_railgun.scope_on": "스코프 온라인",
+  "subtitles.orbital_railgun.railgun_shoot": "궤도 레일건 발사",
+  "creativetab.orbital_railgun": "오비탈 레일건"
+}

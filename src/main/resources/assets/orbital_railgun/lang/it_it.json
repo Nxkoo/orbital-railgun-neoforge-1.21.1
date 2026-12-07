@@ -1,0 +1,17 @@
+{
+  "item.orbital_railgun.orbital_railgun": "Cannone Orbitale",
+  "item.orbital_railgun.orbital_railgun.tooltip": "Richiama un attacco orbitale.",
+  "item.orbital_railgun.orbital_railgun.tooltip.shift1": "Tieni premuto il tasto destro del mouse per mirare, poi fai clic con il sinistro per sparare.",
+  "item.orbital_railgun.orbital_railgun.tooltip.shift2": "Ampiamente configurabile.",
+  "item.orbital_railgun.orbital_railgun.tooltip.shift3": "Gli effetti di mira e impatto sono disattivati quando è attivo un pacchetto shader in Oculus o Iris.",
+  "item.orbital_railgun.orbital_railgun.invalid_dimension": "Gli attacchi orbitali sono bloccati in questa dimensione.",
+  "item.orbital_railgun.orbital_railgun.no_energy": "Energia insufficiente per sparare.",
+  "tooltip.orbital_railgun.energy": "Energia: %s / %s FE",
+  "tooltip.orbital_railgun.consumed_on_use": "Si consuma allo sparo",
+  "tooltip.orbital_railgun.hold_shift": "Tieni premuto ⇧ Maiusc per i dettagli",
+  "death.attack.strike": "%1$s è stato distrutto da un Attacco Orbitale",
+  "subtitles.orbital_railgun.equip": "Cannone orbitale equipaggiato",
+  "subtitles.orbital_railgun.scope_on": "Mirino attivo",
+  "subtitles.orbital_railgun.railgun_shoot": "Cannone orbitale spara",
+  "creativetab.orbital_railgun": "Cannone Orbitale"
+}

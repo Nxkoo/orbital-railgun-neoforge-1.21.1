@@ -1,0 +1,17 @@
+{
+  "item.orbital_railgun.orbital_railgun": "مدفع السكك الحديدية المداري",
+  "item.orbital_railgun.orbital_railgun.tooltip": "يستدعي ضربة مدارية.",
+  "item.orbital_railgun.orbital_railgun.tooltip.shift1": "اضغط مطولًا على زر الفأرة الأيمن للتصويب، ثم انقر بالزر الأيسر للإطلاق.",
+  "item.orbital_railgun.orbital_railgun.tooltip.shift2": "إعدادات قابلة للتخصيص.",
+  "item.orbital_railgun.orbital_railgun.tooltip.shift3": "تتعطّل مؤثرات التصويب والضربة عند تفعيل حزمة تظليل في Oculus أو Iris.",
+  "item.orbital_railgun.orbital_railgun.invalid_dimension": "لا يمكن تنفيذ ضربات مدارية في هذا البُعد.",
+  "item.orbital_railgun.orbital_railgun.no_energy": "الطاقة غير كافية للإطلاق.",
+  "tooltip.orbital_railgun.energy": "الطاقة: %s / %s FE",
+  "tooltip.orbital_railgun.consumed_on_use": "يُستهلك المدفع بعد الإطلاق",
+  "tooltip.orbital_railgun.hold_shift": "اضغط مطولًا على ⇧ Shift لعرض التفاصيل",
+  "death.attack.strike": "%1$s تم تدميره بواسطة ضربة مدارية",
+  "subtitles.orbital_railgun.equip": "تم تجهيز المدفع المداري",
+  "subtitles.orbital_railgun.scope_on": "النطاق متصل",
+  "subtitles.orbital_railgun.railgun_shoot": "المدفع المداري يطلق النار",
+  "creativetab.orbital_railgun": "مدفع السكك الحديدية المداري"
+}

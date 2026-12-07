@@ -1,0 +1,17 @@
+{
+  "item.orbital_railgun.orbital_railgun": "Orbitale Railgun",
+  "item.orbital_railgun.orbital_railgun.tooltip": "Roept een orbitale aanval op.",
+  "item.orbital_railgun.orbital_railgun.tooltip.shift1": "Houd de rechtermuisknop ingedrukt om te richten en klik met de linkermuisknop om te vuren.",
+  "item.orbital_railgun.orbital_railgun.tooltip.shift2": "Uitgebreid instelbaar.",
+  "item.orbital_railgun.orbital_railgun.tooltip.shift3": "Richt- en inslageffecten zijn uitgeschakeld als er in Oculus of Iris een shaderpack actief is.",
+  "item.orbital_railgun.orbital_railgun.invalid_dimension": "Orbitale aanvallen zijn in deze dimensie geblokkeerd.",
+  "item.orbital_railgun.orbital_railgun.no_energy": "Niet genoeg energie om te vuren.",
+  "tooltip.orbital_railgun.energy": "Energie: %s / %s FE",
+  "tooltip.orbital_railgun.consumed_on_use": "Wordt bij het afvuren verbruikt",
+  "tooltip.orbital_railgun.hold_shift": "Houd ⇧ Shift ingedrukt voor details",
+  "death.attack.strike": "%1$s werd vernietigd door een Orbitale Aanval",
+  "subtitles.orbital_railgun.equip": "Orbitale railgun uitgerust",
+  "subtitles.orbital_railgun.scope_on": "Richtkijker online",
+  "subtitles.orbital_railgun.railgun_shoot": "Orbitale railgun vuurt",
+  "creativetab.orbital_railgun": "Orbitale Railgun"
+}

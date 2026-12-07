@@ -1,0 +1,17 @@
+{
+  "item.orbital_railgun.orbital_railgun": "Орбитальная Рельсовая Пушка",
+  "item.orbital_railgun.orbital_railgun.tooltip": "Вызывает орбитальный удар.",
+  "item.orbital_railgun.orbital_railgun.tooltip.shift1": "Удерживайте правую кнопку мыши для прицеливания, затем нажмите левую, чтобы выстрелить.",
+  "item.orbital_railgun.orbital_railgun.tooltip.shift2": "Множество настроек.",
+  "item.orbital_railgun.orbital_railgun.tooltip.shift3": "Эффекты прицеливания и удара отключаются, если в Oculus или Iris активен пакет шейдеров.",
+  "item.orbital_railgun.orbital_railgun.invalid_dimension": "Орбитальные удары запрещены в этом измерении.",
+  "item.orbital_railgun.orbital_railgun.no_energy": "Недостаточно энергии для выстрела.",
+  "tooltip.orbital_railgun.energy": "Энергия: %s / %s FE",
+  "tooltip.orbital_railgun.consumed_on_use": "Расходуется при выстреле",
+  "tooltip.orbital_railgun.hold_shift": "Удерживайте ⇧ Shift, чтобы увидеть подробности",
+  "death.attack.strike": "%1$s был уничтожен Орбитальным Ударом",
+  "subtitles.orbital_railgun.equip": "Орбитальная пушка экипирована",
+  "subtitles.orbital_railgun.scope_on": "Прицел включен",
+  "subtitles.orbital_railgun.railgun_shoot": "Орбитальная пушка стреляет",
+  "creativetab.orbital_railgun": "Орбитальная Рельсовая Пушка"
+}

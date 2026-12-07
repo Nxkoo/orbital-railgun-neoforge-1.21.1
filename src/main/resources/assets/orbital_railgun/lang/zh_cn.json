@@ -1,0 +1,17 @@
+{
+  "item.orbital_railgun.orbital_railgun": "轨道炮",
+  "item.orbital_railgun.orbital_railgun.tooltip": "呼叫一次轨道打击。",
+  "item.orbital_railgun.orbital_railgun.tooltip.shift1": "按住鼠标右键瞄准，再单击鼠标左键发射。",
+  "item.orbital_railgun.orbital_railgun.tooltip.shift2": "支持多项自定义设置。",
+  "item.orbital_railgun.orbital_railgun.tooltip.shift3": "Oculus 或 Iris 启用光影包时，瞄准和打击特效将停用。",
+  "item.orbital_railgun.orbital_railgun.invalid_dimension": "此维度禁止呼叫轨道打击。",
+  "item.orbital_railgun.orbital_railgun.no_energy": "能量不足，无法发射。",
+  "tooltip.orbital_railgun.energy": "能量：%s / %s FE",
+  "tooltip.orbital_railgun.consumed_on_use": "发射后消耗",
+  "tooltip.orbital_railgun.hold_shift": "按住 ⇧ Shift 查看详情",
+  "death.attack.strike": "%1$s 被轨道打击摧毁了",
+  "subtitles.orbital_railgun.equip": "轨道炮已装备",
+  "subtitles.orbital_railgun.scope_on": "瞄准镜在线",
+  "subtitles.orbital_railgun.railgun_shoot": "轨道炮发射",
+  "creativetab.orbital_railgun": "轨道炮"
+}

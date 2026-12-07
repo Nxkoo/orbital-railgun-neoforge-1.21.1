@@ -1,0 +1,17 @@
+{
+  "item.orbital_railgun.orbital_railgun": "Orbital Railgun",
+  "item.orbital_railgun.orbital_railgun.tooltip": "Ruft einen Orbitalschlag an.",
+  "item.orbital_railgun.orbital_railgun.tooltip.shift1": "Halte die rechte Maustaste zum Zielen gedrückt und klicke zum Feuern mit der linken Maustaste.",
+  "item.orbital_railgun.orbital_railgun.tooltip.shift2": "Vielfältig konfigurierbar.",
+  "item.orbital_railgun.orbital_railgun.tooltip.shift3": "Ziel- und Schlageffekte sind bei aktivem Shaderpaket in Oculus oder Iris deaktiviert.",
+  "item.orbital_railgun.orbital_railgun.invalid_dimension": "Orbitalschläge sind in dieser Dimension gesperrt.",
+  "item.orbital_railgun.orbital_railgun.no_energy": "Nicht genug Energie zum Feuern.",
+  "tooltip.orbital_railgun.energy": "Energie: %s / %s FE",
+  "tooltip.orbital_railgun.consumed_on_use": "Wird beim Abfeuern verbraucht",
+  "tooltip.orbital_railgun.hold_shift": "Halte ⇧ Shift für Details gedrückt",
+  "death.attack.strike": "%1$s wurde durch einen Orbitalangriff ausgelöscht",
+  "subtitles.orbital_railgun.equip": "Orbital Railgun ausgerüstet",
+  "subtitles.orbital_railgun.scope_on": "Visier online",
+  "subtitles.orbital_railgun.railgun_shoot": "Orbital Railgun feuert",
+  "creativetab.orbital_railgun": "Orbital Railgun"
+}
