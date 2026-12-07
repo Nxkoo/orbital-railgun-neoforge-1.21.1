@@ -1,0 +1,49 @@
+name: Build localized release candidate
+on:
+  push:
+    branches: [build/localized-release]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Build with Java 21
+        run: bash ./gradlew --no-daemon -Pmod_version=1.4.2-neoforge build
+      - name: Verify packaged languages and metadata
+        run: |
+          python3 - <<'PY'
+          import json, zipfile, hashlib, tomllib
+          from pathlib import Path
+          jar = Path("build/libs/orbital_railgun-1.4.2-neoforge.jar")
+          root = "assets/orbital_railgun/lang/"
+          expected = {"ar_sa", "de_de", "en_us", "es_es", "fr_fr", "hi_in", "it_it", "ja_jp", "ko_kr", "nl_nl", "pl_pl", "pt_br", "ru_ru", "sv_se", "zh_cn"}
+          with zipfile.ZipFile(jar) as z:
+              assert z.testzip() is None
+              names = {Path(entry).stem for entry in z.namelist() if entry.startswith(root) and entry.endswith(".json")}
+              assert names == expected, names
+              base = json.loads(z.read(root + "en_us.json"))
+              assert len(base) == 15
+              for lang in names:
+                  raw = z.read(root + lang + ".json")
+                  assert json.loads(raw).keys() == base.keys(), lang
+                  assert raw == (Path("src/main/resources") / root / (lang + ".json")).read_bytes(), lang
+              assert z.read("META-INF/LICENSE-MISHKIS")
+              mods = tomllib.loads(z.read("META-INF/neoforge.mods.toml").decode())
+              assert mods["mods"][0]["version"] == "1.4.2-neoforge"
+          print(hashlib.sha256(jar.read_bytes()).hexdigest(), jar)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: orbital-railgun-localized-release
+          path: build/libs/orbital_railgun-1.4.2-neoforge.jar
+          if-no-files-found: error
+          retention-days: 7
